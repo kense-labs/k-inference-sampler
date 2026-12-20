@@ -37,10 +37,10 @@ fn sample_token(logits: const f64[:], temp: f64, top_k: i64, u: f64) -> SampleTo
         sum += probs[i];
     }
     var cdf = 0.0;
-    for i in 0..top_k {
+    for i in 0..(top_k - 1) {
         let p = probs[i] / sum;
         cdf += p;
-        if u < cdf || i == top_k - 1 {
+        if u < cdf {
             return SampleToken { ok: true, rc: 0, token_id: order[i], prob: p };
         }
     }

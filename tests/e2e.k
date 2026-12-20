@@ -12,5 +12,12 @@ fn main() {
     let bad = inference_sampler::sample_token(logits[..], -1.0, 2, 0.5);
     assert(!bad.ok && bad.rc == 1);
     assert(inference_sampler::sampler_diagnostic(bad.rc) == "invalid logits, temperature, top_k, or u in [0,1)");
+
+    var empty_l: f64[>..] = [];
+    let b0 = inference_sampler::sample_token(empty_l[..], 1.0, 1, 0.5);
+    assert(!b0.ok && b0.rc == 1);
+    let s0 = inference_sampler::sample_token(logits[..], 1.0, 2, 0.01);
+    assert(s0.ok && s0.token_id == 1);
+    assert(inference_sampler::sampler_diagnostic(0) == "ok");
     print("E2E OK");
 }
