@@ -2,7 +2,7 @@ namespace inference_sampler;
 
 import std;
 import math;
-import .internal.core;
+import .internal.inference_sampler_core;
 
 struct SampleToken {
     ok:       bool = false,
@@ -25,7 +25,7 @@ fn sample_token(logits: const f64[:], temp: f64, top_k: i64, u: f64) -> SampleTo
         return SampleToken { ok: false, rc: 1, .. };
     }
     var order: i64[16] = [0; 16];
-    core::sort_indices_desc(logits, order[..], n);
+    inference_sampler_core::sort_indices_desc(logits, order[..], n);
     if temp == 0.0 {
         return SampleToken { ok: true, rc: 0, token_id: order[0], prob: 1.0 };
     }

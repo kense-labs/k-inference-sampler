@@ -1,4 +1,4 @@
-namespace core;
+namespace inference_sampler_core;
 
 import std;
 
