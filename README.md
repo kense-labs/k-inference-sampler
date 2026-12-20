@@ -1,6 +1,6 @@
 # k-inference-sampler
 
-K1735 · 令牌采样策略 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1735 · 令牌采样策略 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 温度缩放与 Top-K 截断令牌采样器，支持温度=0 确定性贪婪解码并保证采样令牌必在 Top-K 集合内。
 
@@ -11,7 +11,7 @@ K1735 · 令牌采样策略 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import inference_sampler;`：
 
 ```sh
-k add kense-labs/k-inference-sampler --version "^0.1.0"
+k add kense-labs/k-inference-sampler --version "^0.1.1"
 k lock
 k audit
 ```
